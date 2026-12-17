@@ -129,7 +129,34 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM a,LPARAM b){
   SetDCBrushColor(dc,bgc);return (LRESULT)GetStockObject(DC_BRUSH);
  }
  case WM_COMMAND:if(HIWORD(a)==EN_CHANGE)changed();return 0;
- case WM_LBUTTONDOWN:click(int(GET_X_LPARAM(b)/scaleUI),int(GET_Y_LPARAM(b)/scaleUI));return 0;
+ case WM_MOUSEMOVE:{
+  bool over=onContact(int(GET_X_LPARAM(b)/scaleUI),int(GET_Y_LPARAM(b)/scaleUI));
+  if(over!=contactHot){
+   contactHot=over;redraw();
+   if(over){TRACKMOUSEEVENT track{sizeof(track),TME_LEAVE,w,0};TrackMouseEvent(&track);}
+  }
+  if(over)SetCursor(LoadCursor(nullptr,IDC_HAND));
+  return 0;
+ }
+ case WM_MOUSELEAVE:contactHot=false;redraw();return 0;
+ case WM_CAPTURECHANGED:contactDown=false;redraw();return 0;
+ case WM_LBUTTONDOWN:{
+  int x=int(GET_X_LPARAM(b)/scaleUI),y=int(GET_Y_LPARAM(b)/scaleUI);
+  if(onContact(x,y)){
+   if(edit>=0)endInput();
+   contactDown=true;SetCapture(w);redraw();
+  }else click(x,y);
+  return 0;
+ }
+ case WM_LBUTTONUP:
+  if(contactDown){
+   contactDown=false;ReleaseCapture();redraw();
+   if(onContact(int(GET_X_LPARAM(b)/scaleUI),int(GET_Y_LPARAM(b)/scaleUI))&&developerUrl[0]){
+    if((INT_PTR)ShellExecuteW(w,L"open",developerUrl,nullptr,nullptr,SW_SHOWNORMAL)<=32)
+     MessageBoxW(w,developerUrl,tr(L"Откройте ссылку в браузере",L"Open this link in your browser"),MB_ICONINFORMATION);
+   }
+  }
+  return 0;
  case WM_MOUSEWHEEL:
   if(chooser>=0){
    first=clamp(first-GET_WHEEL_DELTA_WPARAM(a)/40,0,max(0,int(matches.size())-11));

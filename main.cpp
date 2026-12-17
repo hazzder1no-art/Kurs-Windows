@@ -1,4 +1,8 @@
 #include "market.h"
+#include <shellapi.h>
+#pragma comment(lib,"shell32.lib")
+constexpr wchar_t developerUrl[]=L"https://t.me/AIGPTMarket";
+bool contactHot=false,contactDown=false;
 using namespace D2D1;
 struct Currency { const wchar_t *code,*ru,*en; };
 const Currency currencies[]={
@@ -6,6 +10,10 @@ const Currency currencies[]={
 };
 bool animate=true,en=false,light=false,online=false;
 int ids[2]={0,1},active=0,edit=-1,chooser=-1,first=0,highlight=0;
+int contactWidth(){return en?190:222;}
+bool onContact(int x,int y){
+ return chooser<0&&abs(x-240)<contactWidth()/2&&y>=706&&y<740;
+}
 float scaleUI=1;
 wstring raw=L"10000",amounts[2],unit,source;
 vector<int> matches;
@@ -171,8 +179,19 @@ void header(){
  line(401,34,413,34,fg);line(445,29,455,39,fg);line(445,39,455,29,fg);
 }
 void footer(){
- label(unit,22,659,385,34,19,fg,true);
- label(source,22,697,380,22,12,dim);
+ label(unit,22,644,385,33,19,fg,true);
+ label(source,22,675,380,22,12,dim);
+ int width=contactWidth(),left=240-width/2;
+ int blue=light?0x00699e:0x74ccff;
+ box(float(left),706,float(width),34,17,blue,contactDown?.28f:contactHot?.20f:.11f);
+ float x=float(left+23);
+ rt->FillEllipse(Ellipse(Point2F(x,723),9,9),ink(0x158dcc));
+ line(x-5,723,x+5,719,white,1.5f);
+ line(x+5,719,x+3,727,white,1.5f);
+ line(x+3,727,x-1,724,white,1.6f);
+ line(x-1,724,x+4,720,white,1.6f);
+ label(tr(L"Телеграмм разработчика",L"Developer’s Telegram"),float(left+30),705,float(width-40),34,14,blue,true,true);
+ rt->SetTransform(Matrix3x2F::Translation(0,-21));
  int sec=clamp(int(ceil((double(deadline)-GetTickCount64())/1000)),0,30);
  rt->DrawEllipse(Ellipse(Point2F(436,692),21,21),ink(accent,.24f),1.5f);
  for(int j=0;j<sec*2;j++){
@@ -180,6 +199,7 @@ void footer(){
   line(436+21*sinf(a),692-21*cosf(a),436+21*sinf(b),692-21*cosf(b),accent,1.5f);
  }
  label(to_wstring(sec)+tr(L" с",L" s"),413,669,46,46,13,accent,true,true);
+ rt->SetTransform(Matrix3x2F::Identity());
 }
 void drawList(){
  label(tr(L"Выберите валюту",L"Choose a currency"),28,16,360,48,22,fg,true);

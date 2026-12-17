@@ -18,6 +18,7 @@ Kurs converts amounts in either direction in a single window. Choose a currency 
 
 **Getting started** — Download [Kurs.exe](https://github.com/hazzder1no-art/Kurs-Windows/releases/latest/download/Kurs.exe) and run it. The standalone executable includes the flags and a fallback rate snapshot. No installer or WebView2 is required. The executable is unsigned. A SHA-256 checksum is included in the [release](https://github.com/hazzder1no-art/Kurs-Windows/releases/latest).
 
+- **Developer’s Telegram** — The button at the bottom opens [@AIGPTMarket](https://t.me/AIGPTMarket) in Telegram or your browser.
 - **Language and theme** — The app starts in Russian on Russian-language Windows and in English otherwise. RU / EN switches the language for the current session. The sun or moon button changes the theme and saves it for next time.
 - **Rates** — Kurs checks both providers at startup and every 30 seconds, including while minimized. The timer shows when the next check is due. Providers may cache quotes, so a check does not guarantee a price change.
 - **Offline use** — If a request fails, Kurs keeps the most recent available quotes. The footer shows the provider and local quote time. For cross rates it shows the older of the two timestamps.
@@ -29,6 +30,7 @@ Kurs converts amounts in either direction in a single window. Choose a currency 
 
 **Запуск** — Скачайте [Kurs.exe](https://github.com/hazzder1no-art/Kurs-Windows/releases/latest/download/Kurs.exe) и откройте файл. Флаги и начальные курсы уже внутри. Установка и WebView2 не требуются. У EXE нет цифровой подписи. Контрольная сумма SHA-256 доступна [на странице выпуска](https://github.com/hazzder1no-art/Kurs-Windows/releases/latest).
 
+- **Телеграмм разработчика** — Кнопка внизу окна открывает [@AIGPTMarket](https://t.me/AIGPTMarket) в Telegram или браузере.
 - **Язык и тема** — Если язык интерфейса Windows русский, приложение запускается на русском. В остальных случаях включается английский. Кнопки RU / EN меняют язык до закрытия окна. Выбор светлой или тёмной темы сохраняется.
 - **Обновление** — Курс проверяет оба источника при запуске и каждые 30 секунд, даже в свёрнутом окне. Таймер показывает время до следующего запроса. Источники могут возвращать сохранённые данные, поэтому цена за это время может не измениться.
 - **Без интернета** — При сбое приложение использует последние доступные котировки. Внизу видны источник и местное время котировки. Для кросс-курса указано время более ранней из двух котировок.
